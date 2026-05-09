@@ -3,14 +3,13 @@ import tensorflow as tf
 
 class Adam(tf.keras.optimizers.Optimizer):
     def __init__(self,lr,beta1,beta2,epsilon,**kwargs):
-        super().__init__(lr,**kwargs)
+        super().__init__(learning_rate=lr,**kwargs)
         self.beta1 = beta1
         self.beta2 = beta2
         self.epsilon = epsilon
-        self.iterations = 0
         
     def build(self,variables):
-        super().__init__(variables)
+        super().build(variables)
         self.m = [self.add_variable_from_reference(x, 'momentum') for x in variables]
         self.v = [self.add_variable_from_reference(x, 'velocity') for x in variables]
         
