@@ -26,12 +26,3 @@ def build_dataset(data_dir :str, batch_size: int) -> tuple:
     data = data.cache().shuffle(buffer_size=10000).batch(batch_size).prefetch(buffer_size=10000)
     return data
 
-
-dataset = build_dataset('./data/', 32)
-for batch in dataset.take(1):
-    images = batch[0]
-    labels = batch[1][0]
-    severities = batch[1][1]
-    print(images.shape)
-    print(labels.shape)
-    print(severities.shape)

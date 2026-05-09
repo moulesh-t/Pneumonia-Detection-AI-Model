@@ -10,9 +10,9 @@ class Adam(tf.keras.optimizers.Optimizer):
         self.iterations = 0
         
     def build(self,variables):
-        super().__init__(self,variables)
+        super().__init__(variables)
         self.m = [self.add_variable_from_reference(x, 'momentum') for x in variables]
-        self.v = [self.add_variable_from_reference(x, 'momentum') for x in variables]
+        self.v = [self.add_variable_from_reference(x, 'velocity') for x in variables]
         
     def update_step(self,gradient,variable,lr):
         i = self._get_variable_index(variable)
