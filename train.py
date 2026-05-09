@@ -18,7 +18,7 @@ def compute_loss(model, images, labels, severities):
 
 def custom_loop(model, data_dir, epochs, batch_size, lr, beta1, beta2, epsilon):
     dataset = build_dataset('./data/', batch_size=batch_size)
-    label_acc = tf.keras.metrics.SparseCategoricalAccuracy()
+    label_acc = tf.keras.metrics.BinaryAccuracy()
     severity_acc = tf.keras.metrics.MeanAbsoluteError()
     loss_metric = tf.keras.metrics.Mean()
     label_acc_history = []
