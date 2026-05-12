@@ -10,6 +10,7 @@ def compute_loss(model, images, labels, severities):
     with tf.GradientTape() as tape:
         label_preds, severity_preds = model(images, training=True)
         label_loss = label_loss_fn(labels, label_preds)
+        severity_preds = tf.squeeze(severity_preds, axis=-1)
         severity_loss = severity_loss_fn(severities, severity_preds)
         total_loss = label_loss + 0.5 * severity_loss
     gradients = tape.gradient(total_loss, model.trainable_variables)
@@ -34,6 +35,7 @@ def custom_loop(model, data_dir, epochs, batch_size, lr, beta1, beta2, epsilon):
             loss, gradients = compute_loss(model,images,labels,severities)
             optimizer.apply_gradients(zip(gradients,model.trainable_variables))
             label_pred, severity_pred = model(images, training=False)
+            severity_pred = tf.squeeze(severity_pred, axis=-1)
             label_acc.update_state(labels, label_pred)
             severity_acc.update_state(severities, severity_pred)
             loss_metric.update_state(loss)
